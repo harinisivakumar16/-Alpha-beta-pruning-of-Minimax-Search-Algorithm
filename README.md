@@ -1,6 +1,6 @@
 <h1>ExpNo 7 : Implement Alpha-beta pruning of Minimax Search Algorithm for a Simple TIC-TAC-TOE game</h1> 
-<h3>Name:       </h3>
-<h3>Register Number/Staff Id:           </h3>
+<h3>Name:HARINI S K       </h3>
+<h3>Register Number/Staff Id:212225230092           </h3>
 <H3>Aim:</H3>
 <p>
 Implement Alpha-beta pruning of Minimax Search Algorithm for a Simple TIC-TAC-TOE game
@@ -31,4 +31,151 @@ When added to a simple minimax algorithm, it gives the same output but cuts off 
 ![image](https://github.com/natsaravanan/19AI405FUNDAMENTALSOFARTIFICIALINTELLIGENCE/assets/87870499/440797bd-53cb-49c1-b18d-89776864c3e7)
 ![image](https://github.com/natsaravanan/19AI405FUNDAMENTALSOFARTIFICIALINTELLIGENCE/assets/87870499/81575a16-26b2-46f1-a8ac-27c9ed0a0fe5)
 
+<h2>Program:</h2>
 
+```
+def print_board(board):
+    for i in range(0, 9, 3):
+        print(" | ".join(board[i:i+3]))
+        if i < 6:
+            print("--+---+--")
+
+
+def check_winner(board):
+    wins = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6)
+    ]
+
+    for a, b, c in wins:
+        if board[a] == board[b] == board[c] and board[a] != " ":
+            return board[a]
+
+    return None
+
+
+def minimax(board, is_maximizing, alpha, beta):
+    winner = check_winner(board)
+
+    if winner == "O":
+        return 1
+    if winner == "X":
+        return -1
+    if " " not in board:
+        return 0
+
+    if is_maximizing:
+        best_score = -float("inf")
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "O"
+                score = minimax(board, False, alpha, beta)
+                board[i] = " "
+
+                best_score = max(best_score, score)
+                alpha = max(alpha, best_score)
+
+                if beta <= alpha:
+                    break
+
+        return best_score
+
+    else:
+        best_score = float("inf")
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "X"
+                score = minimax(board, True, alpha, beta)
+                board[i] = " "
+
+                best_score = min(best_score, score)
+                beta = min(beta, best_score)
+
+                if beta <= alpha:
+                    break
+
+        return best_score
+
+
+def best_move(board):
+    best_score = -float("inf")
+    move = -1
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "O"
+            score = minimax(
+                board, False,
+                -float("inf"), float("inf")
+            )
+            board[i] = " "
+
+            if score > best_score:
+                best_score = score
+                move = i
+
+    return move
+
+
+def play_game():
+    board = [" "] * 9
+
+    print("TIC-TAC-TOE")
+    print("You are X, Computer is O")
+    print("Positions are numbered 1 to 9.")
+
+    while True:
+        print()
+        print_board(board)
+
+        try:
+            pos = int(input("Enter your position (1-9): ")) - 1
+        except ValueError:
+            print("Enter a valid number.")
+            continue
+
+        if pos < 0 or pos > 8 or board[pos] != " ":
+            print("Invalid move! Try again.")
+            continue
+
+        board[pos] = "X"
+
+        if check_winner(board) == "X":
+            print_board(board)
+            print("You win!")
+            break
+
+        if " " not in board:
+            print_board(board)
+            print("It's a draw!")
+            break
+
+        move = best_move(board)
+        board[move] = "O"
+        print("Computer chooses position:", move + 1)
+
+        if check_winner(board) == "O":
+            print_board(board)
+            print("Computer wins!")
+            break
+
+        if " " not in board:
+            print_board(board)
+            print("It's a draw!")
+            break
+
+
+play_game()
+
+```
+
+<h2>Output:</h2>
+
+<img width="1530" height="651" alt="image" src="https://github.com/user-attachments/assets/d6e13e3a-a97c-4fbd-b51d-b568c61da24b" />
+<img width="1523" height="697" alt="image" src="https://github.com/user-attachments/assets/12fd031d-fad1-458d-9c73-4f1ee51ed5c2" />
+
+<h2>Result:</h2>
+We have successfully implemented Alpha-beta pruning of Minimax Search Algorithm for a Simple TIC-TAC-TOE game
